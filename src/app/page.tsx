@@ -3,12 +3,12 @@ import { HomePage } from "@/components/home/HomePage";
 import { buildMetadata, SITE } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: `CPA Tax Preparation in New York | ${SITE.name}`,
+  title: `CPA Tax Preparation| ${SITE.name}`,
   absoluteTitle: true,
   description: SITE.description,
   path: "/",
   keywords: [
-    "tax preparation New York",
+    "tax preparation",
     "CPA for individuals",
     "small business CPA",
     "tax return from $99",

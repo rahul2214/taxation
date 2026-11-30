@@ -13,7 +13,6 @@ const columns = [
       { href: "/services/bookkeeping", label: "Bookkeeping" },
       { href: "/services/payroll", label: "Payroll" },
       { href: "/services/business-formation", label: "Business formation" },
-      { href: "/services/mnc-tax-filing", label: "MNC tax filing" },
     ],
   },
   {

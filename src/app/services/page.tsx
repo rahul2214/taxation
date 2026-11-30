@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Tax Preparation & Business Services",
   description: "CPA tax preparation for individuals from $99 and businesses from $349, plus bookkeeping, payroll, IRS notice help and tax planning. All 50 states.",
   path: "/services",
-  keywords: ["individual tax return preparation", "small business tax preparation", "S-Corp tax preparation", "partnership tax return 1065", "IRS notice help", "bookkeeping services", "payroll services", "business formation", "tax planning services", "Roth conversion planning", "MNC tax filing"],
+  keywords: ["individual tax return preparation", "small business tax preparation", "S-Corp tax preparation", "partnership tax return 1065", "IRS notice help", "bookkeeping services", "payroll services", "business formation", "tax planning services", "Roth conversion planning"],
 });
 
 // Business services follow the order an owner meets them: set up, books, payroll, returns, planning.
@@ -25,7 +25,6 @@ const DISPLAY_ORDER = [
   "payroll",
   "small-business-tax-preparation",
   "tax-planning",
-  "mnc-tax-filing",
 ];
 // Slugs not listed (the individual services) return -1 and keep their catalogue order.
 const rank = (slug: string) => DISPLAY_ORDER.indexOf(slug);

@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    // MNC tax filing was removed from the service catalogue; send old links and search results to the services page.
+    return [{ source: '/services/mnc-tax-filing', destination: '/services', permanent: true }];
+  },
   async headers() {
     // Private app areas: their layouts are client components and can't export metadata, so
     // without this they render the homepage's title with "index, follow". The header keeps

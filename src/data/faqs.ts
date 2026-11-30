@@ -16,10 +16,6 @@ export const PAGE_FAQS: Record<string, Faq[]> = {
       answer: "Yes. Our CPAs and Enrolled Agents prepare federal returns and state returns for clients in all 50 states, entirely online.",
     },
     {
-      question: "Do you handle multinational companies?",
-      answer: "Yes. Our MNC tax filing service covers US corporate returns and international information forms such as Form 5471 and 5472 for foreign-owned subsidiaries and US parents with overseas entities.",
-    },
-    {
       question: "Is the Tax Compass a tax calculator?",
       answer: "No. It suggests a place to start based on two questions. It does not calculate tax or determine eligibility, and it never asks for sensitive information.",
     },

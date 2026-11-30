@@ -11,7 +11,7 @@ type Goal = "file" | "estimate" | "consult" | "learn";
 const SITUATIONS: { value: Situation; label: string; hint: string }[] = [
   { value: "individual", label: "Personal taxes", hint: "W-2, family, investments" },
   { value: "self", label: "Self-employed", hint: "Freelance, 1099, gig work" },
-  { value: "business", label: "Business owner", hint: "LLC, company or MNC return" },
+  { value: "business", label: "Business owner", hint: "LLC, S-Corp or partnership return" },
   { value: "special", label: "Specialized help", hint: "International, notice, past year" },
 ];
 
@@ -25,14 +25,14 @@ const GOALS: { value: Goal; label: string }[] = [
 const SERVICE_FOR: Record<Situation, { name: string; href: string }> = {
   individual: { name: "individual tax services", href: "/services/individual-tax-preparation" },
   self: { name: "self-employed tax services", href: "/services/small-business-tax-preparation" },
-  business: { name: "business and MNC tax filing", href: "/services/mnc-tax-filing" },
+  business: { name: "business tax preparation", href: "/services/small-business-tax-preparation" },
   special: { name: "IRS notice and specialized help", href: "/services/irs-notice-audit-help" },
 };
 
 const PREPARE_TEXT: Record<Situation, string> = {
   individual: "Explore personal tax preparation and the documents that may be relevant to your return.",
   self: "See how Schedule C returns, quarterly estimates and business deductions are handled for freelancers.",
-  business: "Review entity returns for LLCs, S-Corps and multinational groups, including international information forms.",
+  business: "Review entity returns for LLCs, S-Corps and partnerships, including K-1s and estimated payments.",
   special: "Learn how we help with IRS letters, prior-year returns and international situations.",
 };
 

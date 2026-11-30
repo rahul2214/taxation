@@ -37,7 +37,6 @@ const SERVICES = [
   { href: "/services/individual-tax-preparation", name: "Individual & family returns", detail: "W-2s, stock compensation, crypto, rental property, multi-state moves", price: "from $99" },
   { href: "/services/small-business-tax-preparation", name: "Self-employed & single-member LLCs", detail: "Schedule C, quarterly estimates, home office and vehicle", price: "from $349" },
   { href: "/services/small-business-tax-preparation", name: "S-Corps & partnerships", detail: "Form 1120-S and 1065, K-1s, reasonable salary, PTET elections", price: "from $499" },
-  { href: "/services/mnc-tax-filing", name: "MNC tax filing", detail: "US subsidiaries and parents: Form 1120, 5471, 5472, foreign tax credits", price: "quoted per group" },
   { href: "/services/irs-notice-audit-help", name: "IRS notices & audits", detail: "CP2000 responses, penalty abatement, representation under Form 2848", price: "quoted per case" },
   { href: "/services/bookkeeping", name: "Monthly bookkeeping", detail: "Reconciliations, P&L and balance sheet, books that are ready at tax time", price: "from $250/mo" },
   { href: "/services/payroll", name: "Payroll", detail: "Pay runs, payroll tax deposits, Forms 941 and 940, W-2s, S-Corp owner salaries", price: "quoted monthly" },
