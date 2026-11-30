@@ -7,7 +7,7 @@ import { PortalShell } from "@/components/portal/PortalShell";
 import { useFirebase, useDoc, useMemoFirebase } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Loader2 } from "lucide-react";
+import { PortalSkeleton } from "@/components/portal/PortalSkeleton";
 import { doc } from "firebase/firestore";
 import { getCustomer } from "@/lib/supabase/services";
 import { clearCachedAuth, getCachedAuth } from "@/lib/cache/auth-cache";
@@ -130,13 +130,9 @@ export default function DashboardLayout({
   // Determine the combined loading state
   const isLoading = (isUserLoading && !activeUser) || (firestore ? isUserDataLoading : false);
 
-  // If we are loading or there's no user yet, show a full-screen loader.
+  // While the session is being checked, show the portal's outline instead of a spinner.
   if (!mounted || isLoading || !activeUser || !accessOk) {
-    return (
-      <div className="flex h-screen items-center justify-center bg-background">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
-    );
+    return <PortalSkeleton navGroups={[4, 4]} showIdentity />;
   }
   
   return (

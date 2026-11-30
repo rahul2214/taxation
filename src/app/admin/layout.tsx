@@ -7,7 +7,7 @@ import { useFirebase, useDoc, useMemoFirebase, useCollection } from "@/firebase"
 import { useRouter, usePathname } from "next/navigation";
 import { doc, collection, query, where, getDocs } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { PortalSkeleton } from "@/components/portal/PortalSkeleton";
 
 import {
   getAppointments,
@@ -174,13 +174,9 @@ export default function AdminLayout({
     return <>{children}</>;
   }
 
-  // Loading indicator while verifying admin permissions
+  // While admin permissions are being checked, show the console's outline instead of a spinner.
   if (isCheckingAdmin || !isAdmin) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
-    );
+    return <PortalSkeleton navGroups={[1, 6, 6]} content="dashboard" />;
   }
 
   return (
