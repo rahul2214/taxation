@@ -15,6 +15,7 @@ import { supabase } from "@/lib/supabase/client";
 const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/resources", label: "Tools & Resources" },
+  { href: "/blogs", label: "Blogs" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
@@ -47,9 +48,7 @@ export function Header() {
     }
   };
 
-  // Articles live under /blogs but belong to the Tools & Resources section.
-  const isActive = (href: string) =>
-    !href.includes("#") && (pathname.startsWith(href) || (href === "/resources" && pathname.startsWith("/blogs")));
+  const isActive = (href: string) => !href.includes("#") && pathname.startsWith(href);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-paper-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { BLOG_POSTS, TRENDING_SEARCH_TERMS, BlogPost } from "@/data/blogs";
-import { Search, X, ArrowRight } from "lucide-react";
+import { Search, X, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { ClosingCta } from "@/components/public/ClosingCta";
+import { POSTS_PER_PAGE, blogPageHref, pageNumbers } from "./pagination";
 
 const CATEGORIES = [
   "All",
@@ -13,11 +14,15 @@ const CATEGORIES = [
   "Tax Deductions",
   "Crypto & Investments",
   "Retirement & Planning",
+  "State Taxes",
 ] as const;
 
-export function BlogsClient() {
+export function BlogsClient({ page = 1 }: { page?: number }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  // Page used while a search or category filter is active (the unfiltered list pages by URL instead).
+  const [filterPage, setFilterPage] = useState(1);
+  const listRef = useRef<HTMLElement>(null);
 
   // Read ?q= and ?category= after mount so the full article list is server-rendered for crawlers.
   useEffect(() => {
@@ -50,9 +55,23 @@ export function BlogsClient() {
     });
   }, [searchQuery, selectedCategory]);
 
+  // Any change to the search or category starts the results again at page 1.
+  useEffect(() => {
+    setFilterPage(1);
+  }, [searchQuery, selectedCategory]);
+
   const isDefaultView = selectedCategory === "All" && !searchQuery.trim();
-  const featuredPost: BlogPost | null = isDefaultView && filteredPosts.length > 0 ? filteredPosts[0] : null;
-  const gridPosts: BlogPost[] = isDefaultView && filteredPosts.length > 0 ? filteredPosts.slice(1) : filteredPosts;
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
+  const currentPage = Math.min(isDefaultView ? page : filterPage, totalPages);
+  const firstIndex = (currentPage - 1) * POSTS_PER_PAGE;
+  const pagePosts = filteredPosts.slice(firstIndex, firstIndex + POSTS_PER_PAGE);
+  const featuredPost: BlogPost | null = isDefaultView && currentPage === 1 && pagePosts.length > 0 ? pagePosts[0] : null;
+  const gridPosts: BlogPost[] = featuredPost ? pagePosts.slice(1) : pagePosts;
+
+  const goToFilterPage = (n: number) => {
+    setFilterPage(n);
+    listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const handleTrendingClick = (term: string) => {
     setSearchQuery(term);
@@ -72,7 +91,7 @@ export function BlogsClient() {
       <section className="border-b border-paper-line">
         <div className="site-container grid gap-10 pb-12 pt-14 md:pb-16 md:pt-20 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="eyebrow">Articles</p>
+            <p className="eyebrow">Blogs</p>
             <h1 className="mt-5 font-display text-[40px] font-normal leading-[1.08] text-ink sm:text-[54px] lg:text-[64px]">
               Notes on tax, from the people who file it.
             </h1>
@@ -118,7 +137,7 @@ export function BlogsClient() {
         </div>
       </section>
 
-      <section className="site-container py-12 lg:py-16">
+      <section id="articles" ref={listRef} className="site-container scroll-mt-28 py-12 lg:py-16">
         <div className="flex flex-col gap-4 border-b border-paper-line pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="-mx-1 flex gap-1 overflow-x-auto">
             {CATEGORIES.map((category) => {
@@ -140,7 +159,15 @@ export function BlogsClient() {
           </div>
           <div className="flex items-center gap-4 text-[13.5px] text-ink-muted">
             <span>
-              {filteredPosts.length} {filteredPosts.length === 1 ? "article" : "articles"}
+              {filteredPosts.length > POSTS_PER_PAGE ? (
+                <>
+                  {firstIndex + 1}–{firstIndex + pagePosts.length} of {filteredPosts.length} articles
+                </>
+              ) : (
+                <>
+                  {filteredPosts.length} {filteredPosts.length === 1 ? "article" : "articles"}
+                </>
+              )}
               {searchQuery && <> matching &ldquo;{searchQuery}&rdquo;</>}
             </span>
             {(searchQuery || selectedCategory !== "All") && (
@@ -220,6 +247,49 @@ export function BlogsClient() {
             </p>
           </div>
         )}
+
+        {totalPages > 1 && (
+          <nav aria-label="Blog pages" className="mt-12 flex flex-wrap items-center justify-center gap-1.5 text-[14px]">
+            <PageControl
+              target={currentPage - 1}
+              disabled={currentPage === 1}
+              useLinks={isDefaultView}
+              onSelect={goToFilterPage}
+              label="Previous page"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              <span className="hidden sm:inline">Previous</span>
+            </PageControl>
+            {pageNumbers(currentPage, totalPages).map((n, i) =>
+              n === "gap" ? (
+                <span key={`gap-${i}`} className="px-1.5 text-ink-muted" aria-hidden="true">
+                  …
+                </span>
+              ) : (
+                <PageControl
+                  key={n}
+                  target={n}
+                  current={n === currentPage}
+                  useLinks={isDefaultView}
+                  onSelect={goToFilterPage}
+                  label={`Page ${n}`}
+                >
+                  {n}
+                </PageControl>
+              )
+            )}
+            <PageControl
+              target={currentPage + 1}
+              disabled={currentPage === totalPages}
+              useLinks={isDefaultView}
+              onSelect={goToFilterPage}
+              label="Next page"
+            >
+              <span className="hidden sm:inline">Next</span>
+              <ChevronRight className="h-4 w-4" />
+            </PageControl>
+          </nav>
+        )}
       </section>
 
       <ClosingCta
@@ -228,5 +298,54 @@ export function BlogsClient() {
         secondary={{ href: "/services", label: "See our services" }}
       />
     </div>
+  );
+}
+
+function PageControl({
+  target,
+  current = false,
+  disabled = false,
+  useLinks,
+  onSelect,
+  label,
+  children,
+}: {
+  target: number;
+  current?: boolean;
+  disabled?: boolean;
+  useLinks: boolean;
+  onSelect: (page: number) => void;
+  label: string;
+  children: ReactNode;
+}) {
+  const className = `inline-flex h-10 min-w-10 items-center justify-center gap-1 rounded-[3px] px-3 transition-colors ${
+    current
+      ? "border border-ink bg-ink font-semibold text-paper"
+      : disabled
+        ? "cursor-not-allowed text-ink-muted/50"
+        : "border border-paper-line text-ink-soft hover:border-ink hover:text-ink"
+  }`;
+
+  if (disabled || current) {
+    return (
+      <span className={className} aria-label={label} aria-current={current ? "page" : undefined} aria-disabled={disabled || undefined}>
+        {children}
+      </span>
+    );
+  }
+
+  // Unfiltered pages are real URLs (/blogs, /blogs/page/2 ...) so search engines can crawl every article.
+  if (useLinks) {
+    return (
+      <Link href={`${blogPageHref(target)}#articles`} className={className} aria-label={label}>
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <button type="button" onClick={() => onSelect(target)} className={className} aria-label={label}>
+      {children}
+    </button>
   );
 }

@@ -46,7 +46,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
-  category: "IRS Updates" | "Small Business" | "Tax Deductions" | "Crypto & Investments" | "Retirement & Planning";
+  category: "IRS Updates" | "Small Business" | "Tax Deductions" | "Crypto & Investments" | "Retirement & Planning" | "State Taxes";
   tags: string[];
   author: BlogAuthor;
   date: string;
@@ -57,6 +57,10 @@ export interface BlogPost {
   keyTakeaways: string[];
   /** Primary sources (IRS, state agencies) the figures in the article were checked against. */
   sources?: BlogSource[];
+  /** Slugs of posts to show as "related", in order. Falls back to same-category posts when unset. */
+  relatedSlugs?: string[];
+  /** Service page this post points readers to. Falls back to the category mapping in services.ts when unset. */
+  serviceSlug?: string;
   seo: BlogSeo;
   content: BlogContent;
 }

@@ -105,7 +105,7 @@ export const SERVICES: Service[] = [
         answer: "Send us a copy through the portal. If it concerns a return we prepared, we'll explain it and help you respond at no extra charge.",
       },
     ],
-    relatedPostSlugs: ["irs-2026-tax-brackets-standard-deduction-updates", "crypto-capital-gains-tax-rules-2026", "remote-work-state-taxes-multi-state-guide"],
+    relatedPostSlugs: ["us-individual-tax-return-guide", "us-itemized-vs-standard-deduction", "us-child-tax-credit", "us-rental-income-tax-schedule-e"],
   },
   {
     slug: "small-business-tax-preparation",
@@ -174,7 +174,7 @@ export const SERVICES: Service[] = [
         answer: "Yes. Every business return includes estimated payment vouchers for the following year, based on what your return shows.",
       },
     ],
-    relatedPostSlugs: ["llc-vs-scorp-tax-savings-guide", "top-10-small-business-tax-deductions-checklist"],
+    relatedPostSlugs: ["us-small-business-tax-guide", "top-10-small-business-tax-deductions-checklist", "us-small-business-tax-credits", "us-net-operating-loss"],
   },
   {
     slug: "irs-notice-audit-help",
@@ -237,7 +237,7 @@ export const SERVICES: Service[] = [
         answer: "Yes. Once you sign Form 2848, a CPA or Enrolled Agent at our firm can represent you and speak with the IRS directly about the matters and years listed on the form.",
       },
     ],
-    relatedPostSlugs: ["crypto-capital-gains-tax-rules-2026", "irs-2026-tax-brackets-standard-deduction-updates"],
+    relatedPostSlugs: ["us-irs-letter-guide", "us-irs-audit-small-business", "us-irs-penalty-abatement", "us-offer-in-compromise"],
   },
   {
     slug: "tax-planning",
@@ -294,7 +294,7 @@ export const SERVICES: Service[] = [
         answer: "No. Individuals with stock compensation, rental property, a planned sale of investments or income in several states often benefit as much as business owners.",
       },
     ],
-    relatedPostSlugs: ["llc-vs-scorp-tax-savings-guide", "backdoor-roth-ira-high-earner-guide", "remote-work-state-taxes-multi-state-guide"],
+    relatedPostSlugs: ["us-year-end-tax-planning-individuals", "us-year-end-tax-planning-business", "us-qbi-deduction-199a", "llc-vs-scorp-tax-savings-guide"],
   },
   {
     slug: "bookkeeping",
@@ -348,7 +348,7 @@ export const SERVICES: Service[] = [
         answer: "No. We work with common accounting software, and can set one up for you if you don't have it.",
       },
     ],
-    relatedPostSlugs: ["top-10-small-business-tax-deductions-checklist", "llc-vs-scorp-tax-savings-guide"],
+    relatedPostSlugs: ["us-small-business-bookkeeping", "us-month-end-close-checklist", "us-small-business-chart-of-accounts", "us-1099-k-online-sellers"],
   },
   {
     slug: "payroll",
@@ -409,7 +409,7 @@ export const SERVICES: Service[] = [
         answer: "Contractors aren't paid through payroll, but we file their 1099-NEC forms through our bookkeeping service and can help you decide whether someone should be treated as an employee.",
       },
     ],
-    relatedPostSlugs: ["llc-vs-scorp-tax-savings-guide", "top-10-small-business-tax-deductions-checklist"],
+    relatedPostSlugs: ["us-first-employee-payroll-checklist", "us-payroll-taxes-explained", "us-form-941-vs-940", "us-worker-classification"],
   },
   {
     slug: "business-formation",
@@ -471,7 +471,7 @@ export const SERVICES: Service[] = [
         answer: "Yes. Foreign owners can form a US LLC or corporation and obtain an EIN. Foreign-owned companies often have extra reporting, such as Form 5472, which we set up from the start.",
       },
     ],
-    relatedPostSlugs: ["llc-vs-scorp-tax-savings-guide", "top-10-small-business-tax-deductions-checklist"],
+    relatedPostSlugs: ["us-ein-business-tax-setup", "us-llc-for-freelancers", "us-delaware-vs-wyoming-llc", "us-llc-annual-fees-by-state"],
   },
   {
     slug: "retirement-estate-tax-planning",
@@ -527,7 +527,143 @@ export const SERVICES: Service[] = [
         answer: "It depends on your current and expected future tax rates, how you'll pay the tax on the conversion, and your time horizon. We model the trade-off with your actual numbers before you decide.",
       },
     ],
-    relatedPostSlugs: ["backdoor-roth-ira-high-earner-guide"],
+    relatedPostSlugs: ["us-roth-conversion", "us-solo-401k-vs-sep-ira", "us-social-security-taxable", "backdoor-roth-ira-high-earner-guide"],
+  },
+  {
+    slug: "expat-tax-preparation",
+    audience: "individual",
+    legacyAnchor: "expat",
+    name: "US expat tax preparation",
+    shortName: "Expat returns",
+    forms: "Form 1040, 2555, 1116, FBAR, 8938",
+    h1: "US tax returns for Americans living abroad",
+    metaTitle: "US Expat Tax Preparation (Form 2555, FBAR)",
+    metaDescription:
+      "US tax returns for citizens and green card holders abroad: foreign earned income exclusion, foreign tax credit, FBAR and Form 8938, and catching up on missed years.",
+    keywords: ["US expat tax preparation", "expat tax return", "foreign earned income exclusion", "FBAR filing", "streamlined filing compliance", "American living abroad taxes"],
+    summary: "Returns for US citizens and green card holders living outside the US.",
+    intro: [
+      "US citizens and green card holders file a US return every year, wherever they live, and report their worldwide income. For most expats the real question isn't whether you owe US tax but which tools remove it: the foreign earned income exclusion, the foreign tax credit, or a combination of the two.",
+      "We prepare your federal return and the foreign account reports that go with it, compare the exclusion and the credit for your situation, and check whether your old US state can still tax you.",
+    ],
+    whoFor: [
+      "US citizens and green card holders working abroad",
+      "Americans abroad with foreign bank, pension or investment accounts",
+      "Expats who have fallen behind on US returns or FBARs",
+      "US citizens married to non-US spouses",
+      "Anyone moving abroad or returning to the US this year",
+    ],
+    included: [
+      "Federal Form 1040 with the foreign earned income exclusion (Form 2555) or foreign tax credit (Form 1116), whichever saves more",
+      "FBAR (FinCEN Form 114) for foreign accounts above $10,000 in total",
+      "Form 8938 where your foreign assets are above the reporting thresholds",
+      "Currency conversion of foreign income using IRS-accepted rates",
+      "A check of whether a former US state can still treat you as a resident",
+      "Catch-up filing under the IRS Streamlined Foreign Offshore Procedures where you qualify",
+      "Review by a licensed CPA before filing",
+    ],
+    documents: [
+      "Your passport and US Social Security number",
+      "Foreign payslips or annual tax statements, and your foreign tax return",
+      "Year-end statements for every foreign bank, pension and investment account",
+      "Dates you were inside and outside the US during the year",
+      "Your last US return, if we didn't prepare it",
+    ],
+    steps: [
+      { title: "Upload", body: "Send your documents through the secure portal. We'll ask about travel days and accounts." },
+      { title: "Compare", body: "We work out whether the exclusion, the credit or both give the lowest US tax." },
+      { title: "Review and file", body: "You review a summary, sign electronically, and we file your return and FBAR." },
+    ],
+    price: "Quoted",
+    pricePeriod: "per return",
+    priceNote: "We quote a fixed fee once we know how many countries, accounts and years are involved. Catch-up filings for past years are quoted together.",
+    faqs: [
+      {
+        question: "Do I have to file a US tax return if I live abroad?",
+        answer: "Yes, if your income is above the normal filing threshold. US citizens and green card holders are taxed on worldwide income wherever they live. Many expats owe little or no US tax after the foreign earned income exclusion or foreign tax credit, but still need to file.",
+      },
+      {
+        question: "What is the foreign earned income exclusion for 2026?",
+        answer: "Up to $132,900 of foreign earned income per qualifying person for 2026, if you meet the bona fide residence test or the physical presence test (330 full days abroad in a 12-month period).",
+      },
+      {
+        question: "When is my return due if I live abroad?",
+        answer: "US citizens and residents living abroad get an automatic two-month extension to file, to June 15, 2027 for the 2026 return. Interest on any tax due still runs from April 15, 2027. A further extension is available on request.",
+      },
+      {
+        question: "I haven't filed for years. What can I do?",
+        answer: "If your failure to file was non-willful, the IRS Streamlined Foreign Offshore Procedures usually let you catch up by filing three years of returns and six years of FBARs, without the usual penalties. We'll check whether you qualify before you file anything.",
+      },
+    ],
+    relatedPostSlugs: ["us-expat-tax-guide", "us-streamlined-filing-procedures", "us-form-8938-vs-fbar", "us-exit-tax-form-8854"],
+  },
+  {
+    slug: "international-tax",
+    audience: "business",
+    legacyAnchor: "international",
+    name: "Nonresident and international tax",
+    shortName: "Nonresidents & foreign owners",
+    forms: "Form 1040-NR, 5472, pro forma 1120, W-7, W-8BEN",
+    h1: "US tax for nonresidents and foreign business owners",
+    metaTitle: "Nonresident & Foreign-Owned LLC Tax (1040-NR, 5472)",
+    metaDescription:
+      "US tax filings for nonresidents and foreign owners: Form 1040-NR, Form 5472 with pro forma 1120 for foreign-owned LLCs, ITIN applications and treaty claims.",
+    keywords: ["foreign owned LLC tax filing", "Form 5472 filing", "1040-NR preparation", "nonresident tax return", "ITIN application", "US tax for non-residents"],
+    summary: "1040-NR returns, foreign-owned LLC filings and treaty claims.",
+    intro: [
+      "Nonresidents with US income and foreign owners of US companies have their own forms, deadlines and penalties, and general-purpose tax software often doesn't handle them. A foreign-owned single-member LLC, for example, must file Form 5472 with a pro forma Form 1120 every year, even with no US income, and the penalty for missing it is $25,000.",
+      "We prepare the US filings for nonresident individuals and for foreign-owned US companies, check which income is actually taxable in the US, and claim treaty benefits where they apply.",
+    ],
+    whoFor: [
+      "Founders outside the US who own a US LLC or corporation",
+      "International students, researchers and workers filing Form 1040-NR",
+      "Nonresidents who need an ITIN to file or to claim a treaty benefit",
+      "Foreign owners of US rental property",
+      "US businesses paying contractors or vendors abroad",
+    ],
+    included: [
+      "Form 5472 and pro forma Form 1120 for foreign-owned single-member LLCs",
+      "Form 1120 or 1065 for foreign-owned US corporations and multi-member LLCs",
+      "Form 1040-NR, Form 8843 and treaty disclosures for nonresident individuals",
+      "ITIN applications on Form W-7, filed with the tax return",
+      "A residency check (substantial presence test, exempt days, dual-status years)",
+      "Guidance on Forms W-8BEN and W-8BEN-E and US withholding on payments abroad",
+      "Review by a licensed CPA before filing",
+    ],
+    documents: [
+      "Passport, visa and US entry and exit dates",
+      "Company formation documents and EIN letter, for business filings",
+      "Bank statements and a record of money moved between you and your US company",
+      "Forms W-2, 1042-S or 1099 showing US income and tax withheld",
+      "Any earlier US returns or IRS letters",
+    ],
+    steps: [
+      { title: "Tell us your situation", body: "Share your residency, visa and company details. We confirm which forms you need." },
+      { title: "Prepare", body: "We build the returns and treaty claims and ask about anything that's unclear." },
+      { title: "Review and file", body: "You approve the filings and we submit them, with an ITIN application if needed." },
+    ],
+    price: "Quoted",
+    pricePeriod: "per filing",
+    priceNote: "We quote a fixed fee after confirming which returns you need. Past-year Form 5472 filings are quoted together so you can catch up in one step.",
+    faqs: [
+      {
+        question: "Does my foreign-owned LLC need to file if it had no income?",
+        answer: "Yes. A US single-member LLC owned by a foreign person must file Form 5472 with a pro forma Form 1120 each year to report transactions with its owner, such as capital contributions and payments, even if it earned nothing. The penalty for not filing is $25,000 per form.",
+      },
+      {
+        question: "When is Form 1040-NR due?",
+        answer: "For the 2026 tax year, April 15, 2027 if you had wages subject to US withholding, otherwise June 15, 2027. Form 4868 extends the filing deadline by six months.",
+      },
+      {
+        question: "Can a foreign owner make an LLC an S corporation?",
+        answer: "No. S corporation shareholders must be US citizens or residents. A foreign-owned LLC is taxed as a disregarded entity, a partnership or a C corporation, and we can help you compare them.",
+      },
+      {
+        question: "Do I need an ITIN?",
+        answer: "If you have to file a US return or claim a treaty benefit and aren't eligible for a Social Security number, yes. The application (Form W-7) is usually filed together with your tax return.",
+      },
+    ],
+    relatedPostSlugs: ["us-foreign-owned-llc-form-5472", "us-w8ben-foreign-contractors", "us-freelancers-foreign-clients", "us-form-1040nr-nonresident-return"],
   },
 ];
 
@@ -553,4 +689,5 @@ export const SERVICE_FOR_BLOG_CATEGORY: Record<string, string> = {
   "Tax Deductions": "small-business-tax-preparation",
   "Crypto & Investments": "individual-tax-preparation",
   "Retirement & Planning": "retirement-estate-tax-planning",
+  "State Taxes": "individual-tax-preparation",
 };

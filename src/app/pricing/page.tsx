@@ -33,6 +33,8 @@ const QUOTED_SERVICES = [
   { name: "Payroll", price: "quoted monthly", href: "/services/payroll" },
   { name: "Business formation", price: "quoted one-time", href: "/services/business-formation" },
   { name: "IRS notices & audits", price: "quoted per case", href: "/services/irs-notice-audit-help" },
+  { name: "US expat returns", price: "quoted per return", href: "/services/expat-tax-preparation" },
+  { name: "Nonresidents & foreign-owned LLCs", price: "quoted per filing", href: "/services/international-tax" },
 ];
 
 async function loadPlans(): Promise<PlanRecord[]> {

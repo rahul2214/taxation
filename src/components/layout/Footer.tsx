@@ -10,6 +10,8 @@ const columns = [
       { href: "/services/small-business-tax-preparation", label: "Small business & LLC taxes" },
       { href: "/services/tax-planning", label: "Tax planning" },
       { href: "/services/irs-notice-audit-help", label: "IRS notice & audit help" },
+      { href: "/services/expat-tax-preparation", label: "US expat taxes" },
+      { href: "/services/international-tax", label: "Nonresidents & foreign owners" },
       { href: "/services/bookkeeping", label: "Bookkeeping" },
       { href: "/services/payroll", label: "Payroll" },
       { href: "/services/business-formation", label: "Business formation" },

@@ -26,6 +26,10 @@ export const PAGE_FAQS: Record<string, Faq[]> = {
       answer: "Use the Tax Compass on our home page or book a free 15-minute call. We'll point you to the right service and quote a fixed price before you commit.",
     },
     {
+      question: "Do you work with clients who live outside the US?",
+      answer: "Yes. We prepare US returns for American citizens and green card holders living abroad, Form 1040-NR returns for nonresidents with US income, and Form 5472 filings for foreign owners of US LLCs and corporations. See our expat and international tax pages for details.",
+    },
+    {
       question: "Can one CPA handle my personal and business returns?",
       answer: "Yes. Preparing them together keeps K-1s, deductions and estimated payments consistent, and you have one person to contact.",
     },

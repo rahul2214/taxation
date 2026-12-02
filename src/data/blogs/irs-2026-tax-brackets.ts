@@ -13,6 +13,12 @@ export const irs2026TaxBracketsPost: BlogPost = {
   imageUrl: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=1200&h=675",
   trending: true,
   views: 14820,
+  relatedSlugs: [
+    "us-no-tax-on-tips-overtime-senior-deduction",
+    "us-married-filing-jointly-vs-separately",
+    "us-head-of-household-filing-status",
+  ],
+  serviceSlug: "individual-tax-preparation",
   seo: {
     metaTitle: "2026 Tax Brackets & Standard Deduction (IRS Figures)",
     metaDescription: "2026 federal tax brackets and standard deductions from IRS Rev. Proc. 2025-32. $16,100 single, $32,200 joint, $24,150 head of household; $40,400 SALT cap.",
@@ -25,7 +31,7 @@ export const irs2026TaxBracketsPost: BlogPost = {
       "marginal tax rate 2026",
     ],
     publishedIso: "2026-10-14T08:00:00Z",
-    modifiedIso: "2026-10-28T09:00:00Z",
+    modifiedIso: "2026-12-01T09:00:00Z",
   },
   keyTakeaways: [
     "The 2026 standard deduction is $16,100 for single filers, $32,200 for married couples filing jointly and $24,150 for heads of household.",
@@ -45,7 +51,8 @@ export const irs2026TaxBracketsPost: BlogPost = {
         heading: "2026 standard deduction amounts",
         body: [
           "For tax year 2026 the standard deduction is $16,100 for single filers and married individuals filing separately, $32,200 for married couples filing jointly, and $24,150 for heads of household. For comparison, the 2025 amounts were $15,750, $31,500 and $23,625.",
-          "If you are 65 or older, or blind, you also get an additional standard deduction amount. Separately, the One Big Beautiful Bill Act created a temporary deduction of up to $6,000 for people aged 65 and over for tax years 2025 through 2028, which phases out at higher incomes.",
+          "If you are 65 or older, or blind, you also get an additional standard deduction amount. Separately, the One Big Beautiful Bill Act created a temporary deduction of up to $6,000 for people aged 65 and over for tax years 2025 through 2028, which phases out at higher incomes. It sits alongside new deductions for tips, overtime and car loan interest; see [who qualifies for the new 2026 deductions](/blogs/us-no-tax-on-tips-overtime-senior-deduction).",
+          "Which amount you get depends on your filing status. Unmarried people supporting a child or relative may qualify for the larger head of household amount (see [head of household vs single](/blogs/us-head-of-household-filing-status)), and married couples should compare [filing jointly and separately](/blogs/us-married-filing-jointly-vs-separately).",
         ],
         tip: "With the standard deduction this high, most households do better not itemizing. The higher SALT cap changes that math for some homeowners in high-tax states, so it is worth running both ways before you file.",
       },
@@ -66,7 +73,7 @@ export const irs2026TaxBracketsPost: BlogPost = {
       {
         heading: "What to do before year-end",
         body: [
-          "Check your withholding. If your pay changed this year, or you started freelance work, compare what has been withheld with what you expect to owe. Quarterly estimated payments may be needed to avoid an underpayment penalty.",
+          "Check your withholding. If your pay changed this year, or you started freelance work, compare what has been withheld with what you expect to owe. Quarterly estimated payments may be needed to avoid an underpayment penalty; our [freelancer tax guide](/blogs/us-freelancer-tax-guide) explains how they work.",
           "Contributions to a traditional 401(k) or a health savings account reduce taxable income for the year they are made, so December is a good time to confirm you have used the limits you intend to.",
         ],
         tip: "If you married, had a child or bought a home this year, submit an updated Form W-4 to your employer so next year's withholding reflects it.",

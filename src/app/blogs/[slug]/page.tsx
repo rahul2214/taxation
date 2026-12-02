@@ -1,12 +1,44 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Metadata } from "next";
+import type { ReactNode } from "react";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { buildMetadata, SITE } from "@/lib/seo";
 import { SERVICE_FOR_BLOG_CATEGORY, getServiceBySlug } from "@/data/services";
 import { BLOG_POSTS, getBlogPostBySlug, getRelatedBlogs } from "@/data/blogs";
 import { FaqList } from "@/components/public/FaqList";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+
+/**
+ * Renders a paragraph, turning [label](/path) and [label](https://…) into links.
+ * Internal paths use next/link; external URLs open in a new tab.
+ */
+function renderInline(text: string) {
+  const parts: ReactNode[] = [];
+  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    const [, label, href] = match;
+    const className = "text-ink underline decoration-brass-dark underline-offset-4 hover:decoration-ink";
+    parts.push(
+      href.startsWith("/") ? (
+        <Link key={match.index} href={href} className={className}>{label}</Link>
+      ) : (
+        <a key={match.index} href={href} target="_blank" rel="noopener" className={className}>{label}</a>
+      )
+    );
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
+/** Strips [label](url) down to label, for structured data and word counts. */
+function plainText(text: string) {
+  return text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
+}
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({
@@ -71,7 +103,7 @@ export default async function BlogPostPage({
   const siteUrl = SITE.url;
   const articleUrl = `${siteUrl}/blogs/${post.slug}`;
   const relatedPosts = getRelatedBlogs(post.slug, 3);
-  const relatedService = getServiceBySlug(SERVICE_FOR_BLOG_CATEGORY[post.category] ?? "");
+  const relatedService = getServiceBySlug(post.serviceSlug ?? SERVICE_FOR_BLOG_CATEGORY[post.category] ?? "");
   const updatedLabel = new Date(post.seo.modifiedIso).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
@@ -116,6 +148,7 @@ export default async function BlogPostPage({
       post.content.introduction,
       ...post.content.sections.flatMap((section) => [section.heading, ...section.body, section.tip ?? ""]),
     ]
+      .map(plainText)
       .join(" ")
       .split(/\s+/)
       .filter(Boolean).length,
@@ -238,7 +271,7 @@ export default async function BlogPostPage({
                   <div className="mt-5 space-y-5">
                     {section.body.map((paragraph, pIdx) => (
                       <p key={pIdx} className="text-[17px] leading-[1.75] text-ink-soft">
-                        {paragraph}
+                        {renderInline(paragraph)}
                       </p>
                     ))}
                   </div>
@@ -246,7 +279,7 @@ export default async function BlogPostPage({
                   {section.tip && (
                     <aside className="mt-6 rounded-[3px] bg-paper-deep px-6 py-5">
                       <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-brass-dark">From our CPAs</p>
-                      <p className="mt-2 text-[15.5px] leading-relaxed text-ink">{section.tip}</p>
+                      <p className="mt-2 text-[15.5px] leading-relaxed text-ink">{renderInline(section.tip)}</p>
                     </aside>
                   )}
                 </section>
