@@ -69,6 +69,8 @@ AS $$
 $$;
 REVOKE ALL ON FUNCTION public.current_customer_userid() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.current_customer_userid() TO authenticated, service_role;
+-- Guests need EXECUTE too: the appointments INSERT policy calls this function (it returns NULL for them).
+GRANT EXECUTE ON FUNCTION public.current_customer_userid() TO anon;
 
 -- ------------------------------------------------------------------------------
 -- 2. Public reference data (read-only for everyone)

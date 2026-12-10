@@ -34,6 +34,7 @@ const ADMIN_TITLES: Record<string, string> = {
   "/admin/documents": "Site tax forms",
   "/admin/basic-info": "Basic information",
   "/admin/admins": "Admin users",
+  "/admin/profile": "Profile",
 };
 
 export default function AdminLayout({

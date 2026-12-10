@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { uploadToR2, deleteFromR2, getSignedUploadUrl, isR2Configured, keyFromStoredUrl, FILE_ROUTE } from "@/lib/cloudflare/r2";
+import { uploadToR2, deleteFromR2, getSignedUploadUrl, isR2Configured, keyFromStoredUrl, fileLink } from "@/lib/cloudflare/r2";
 import { getAdminSession } from "@/lib/server/admin-auth";
 import { getUserFromRequest, isSupabaseAdminConfigured } from "@/lib/supabase/server";
 
@@ -73,10 +73,34 @@ function planUpload(
 
   // Sanitize every path segment. The bucket is private: files open only through
   // /api/files, which checks the folder owner and returns a short-lived signed link.
+  // The file keeps its original name as the last segment; a short random folder in
+  // front of it stops two uploads with the same name from overwriting each other.
   const safeSegment = (v: string) => v.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 64) || "general";
-  const cleanFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-120);
-  return { key: `${safeSegment(folder)}/${safeSegment(userId)}/${crypto.randomUUID()}_${cleanFileName}` };
+  const shortId = crypto.randomUUID().replace(/-/g, "").slice(0, 10);
+  return { key: `${safeSegment(folder)}/${safeSegment(userId)}/${shortId}/${originalFileName(file.name)}` };
 }
+
+/**
+ * The uploaded file's own name, changed only where needed to be safe in a storage key and
+ * a link: no path separators, control characters, or URL-special characters (? # %), and at
+ * most 150 characters, keeping the extension.
+ */
+function originalFileName(name: string) {
+  let clean = name
+    .normalize("NFC")
+    .replace(/[\u0000-\u001f\u007f\\/?#%]/g, "_")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^\.+/, "");
+  if (!clean || clean === "." || clean === "..") clean = "file";
+  if (clean.length > 150) {
+    const dot = clean.lastIndexOf(".");
+    const ext = dot > 0 && clean.length - dot <= 16 ? clean.slice(dot) : "";
+    clean = clean.slice(0, 150 - ext.length).trimEnd() + ext;
+  }
+  return clean;
+}
+
 
 /**
  * Two ways to upload:
@@ -103,7 +127,7 @@ export async function POST(req: NextRequest) {
         method: "PUT",
         headers: { "Content-Type": type },
         key: plan.key,
-        url: `${FILE_ROUTE}${plan.key}`,
+        url: fileLink(plan.key),
       });
     }
 

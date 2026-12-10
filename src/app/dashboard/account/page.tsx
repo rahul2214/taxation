@@ -39,7 +39,6 @@ export default function AccountPage() {
   const [city, setCity] = useState("");
   const [state, setState] = useState("");
   const [zip, setZip] = useState("");
-  const [userid, setUserid] = useState<number | null>(null);
   const [referralCode, setReferralCode] = useState<string>("");
   const [walletBalance, setWalletBalance] = useState<number>(0);
   const [lockedBalance, setLockedBalance] = useState<number>(0);
@@ -54,7 +53,6 @@ export default function AccountPage() {
       try {
         const c = await getCustomer(user.uid);
         if (c) {
-          if (c.userid) setUserid(c.userid);
           if (c.referral_code) setReferralCode(c.referral_code);
           if (c.wallet_balance !== undefined) setWalletBalance(Number(c.wallet_balance));
           setLockedBalance(Number(c.locked_wallet_balance || 0));
@@ -166,24 +164,8 @@ export default function AccountPage() {
     <div className="space-y-6">
       <PageHeading title="Your profile" description="Your contact details, mailing address and password." />
 
-      {/* Account Identifiers & Wallet Summary */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card className="bg-muted/40 border-primary/20">
-          <CardContent className="pt-4 pb-4">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
-              Client number
-            </span>
-            <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-2xl font-mono font-bold text-primary">
-                {userid ? `#${userid}` : "-"}
-              </span>
-            </div>
-            <p className="text-[11px] font-mono text-muted-foreground truncate mt-0.5">
-              Account ID {user?.uid}
-            </p>
-          </CardContent>
-        </Card>
-
+      {/* Referral code & Wallet Summary */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Card className="bg-muted/40 border-primary/20">
           <CardContent className="pt-4 pb-4">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">

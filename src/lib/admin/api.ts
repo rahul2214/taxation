@@ -58,6 +58,42 @@ export async function adminLogin(email: string, password: string): Promise<Admin
   return body.admin;
 }
 
+/** The signed-in admin changes their own password; throws with the server's message on failure. */
+export async function changeAdminPassword(currentPassword: string, newPassword: string): Promise<void> {
+  const res = await fetch('/api/admin/session', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'same-origin',
+    body: JSON.stringify({ currentPassword, newPassword }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body?.error || `Could not change the password (HTTP ${res.status}).`);
+}
+
+/** The signed-in admin changes their own name; the cached admin session in this browser is updated too. */
+export async function updateAdminName(name: string): Promise<AdminSessionInfo> {
+  const res = await fetch('/api/admin/session', {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'same-origin',
+    body: JSON.stringify({ name }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || !body?.admin) throw new Error(body?.error || `Could not save your name (HTTP ${res.status}).`);
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = localStorage.getItem('polaris_admin_session');
+      if (raw) {
+        localStorage.setItem('polaris_admin_session', JSON.stringify({ ...JSON.parse(raw), name: body.admin.name }));
+        window.dispatchEvent(new Event('polaris_admin_auth_changed'));
+      }
+    } catch {
+      // The cached copy refreshes at the next sign-in.
+    }
+  }
+  return body.admin;
+}
+
 export async function adminLogout() {
   try {
     await fetch('/api/admin/session', { method: 'DELETE', credentials: 'same-origin' });

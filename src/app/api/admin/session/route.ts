@@ -7,6 +7,7 @@ import {
   getAdminSession,
   hashAdminPassword,
   isHashedPassword,
+  MIN_ADMIN_PASSWORD_LENGTH,
   setAdminCookie,
   verifyAdminPassword,
 } from "@/lib/server/admin-auth";
@@ -15,6 +16,7 @@ import {
  * Admin console session.
  *   GET    -> { admin } for a valid admin cookie, else 401
  *   POST   { email, password } -> checks the password on the server, sets the cookie, { admin }
+ *   PATCH  { currentPassword, newPassword } or { name } -> the signed-in admin changes their own password or name
  *   DELETE -> clears the cookie
  */
 export async function GET(req: NextRequest) {
@@ -108,6 +110,119 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("/api/admin/session login error:", err);
     return NextResponse.json({ error: "Could not sign in. Please try again." }, { status: 500 });
+  }
+}
+
+/**
+ * PATCH { currentPassword, newPassword }: the signed-in admin changes their own password.
+ * Only the admin in the session cookie can be changed; the current password must be right.
+ */
+export async function PATCH(req: NextRequest) {
+  const admin = getAdminSession(req);
+  if (!admin) return NextResponse.json({ error: "Not signed in as an administrator." }, { status: 401 });
+  if (!isSupabaseAdminConfigured) {
+    return NextResponse.json({ error: "SUPABASE_SERVICE_ROLE_KEY is not configured on the server." }, { status: 503 });
+  }
+  let body: any;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+  if (body && typeof body === "object" && "name" in body) return updateOwnName(admin, body.name);
+
+  const currentPassword = String(body?.currentPassword || "");
+  const newPassword = String(body?.newPassword || "");
+  if (!currentPassword || !newPassword) {
+    return NextResponse.json({ error: "Enter your current password and a new password." }, { status: 400 });
+  }
+  if (newPassword.length < MIN_ADMIN_PASSWORD_LENGTH) {
+    return NextResponse.json(
+      { error: `The new password must be at least ${MIN_ADMIN_PASSWORD_LENGTH} characters.` },
+      { status: 400 }
+    );
+  }
+  if (newPassword === currentPassword) {
+    return NextResponse.json({ error: "The new password must be different from the current one." }, { status: 400 });
+  }
+
+  try {
+    const db = getSupabaseAdmin();
+    let { data: row } = await db.from("admins").select("id, email, password").eq("id", admin.id).maybeSingle();
+    if (!row) {
+      ({ data: row } = await db.from("admins").select("id, email, password").ilike("email", admin.email).maybeSingle());
+    }
+    if (!row) {
+      return NextResponse.json(
+        { error: "This administrator signs in with a client account. Change the password in the client portal." },
+        { status: 400 }
+      );
+    }
+
+    const wrongPassword = () => NextResponse.json({ error: "Your current password is incorrect." }, { status: 401 });
+    if (row.password && String(row.password).trim() !== "") {
+      if (!verifyAdminPassword(String(row.password), currentPassword)) return wrongPassword();
+    } else {
+      // No password in the admins table yet: the current one is the Supabase Auth password.
+      const authClient = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL || "",
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
+        { auth: { persistSession: false, autoRefreshToken: false } }
+      );
+      const { data: auth, error } = await authClient.auth.signInWithPassword({
+        email: String(row.email || admin.email),
+        password: currentPassword,
+      });
+      if (error || !auth.user) return wrongPassword();
+      await authClient.auth.signOut().catch(() => {});
+    }
+
+    const { error: upErr } = await db
+      .from("admins")
+      .update({ password: hashAdminPassword(newPassword), updated_at: new Date().toISOString() })
+      .eq("id", row.id);
+    if (upErr) {
+      console.error("Admin password change failed:", upErr.message);
+      return NextResponse.json({ error: "Could not save the new password. Please try again." }, { status: 500 });
+    }
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    console.error("/api/admin/session password change error:", err);
+    return NextResponse.json({ error: "Could not change the password. Please try again." }, { status: 500 });
+  }
+}
+
+/** PATCH { name }: the signed-in admin renames themself; the session cookie is reissued with the new name. */
+async function updateOwnName(admin: AdminSession, rawName: unknown) {
+  const name = String(rawName ?? "").replace(/\s+/g, " ").trim();
+  if (!name) return NextResponse.json({ error: "Enter your name." }, { status: 400 });
+  if (name.length > 100) return NextResponse.json({ error: "The name can be at most 100 characters." }, { status: 400 });
+
+  try {
+    const db = getSupabaseAdmin();
+    let { data: row } = await db.from("admins").select("id").eq("id", admin.id).maybeSingle();
+    if (!row) ({ data: row } = await db.from("admins").select("id").ilike("email", admin.email).maybeSingle());
+    if (!row) {
+      return NextResponse.json(
+        { error: "This administrator signs in with a client account. Change the name in the client portal." },
+        { status: 400 }
+      );
+    }
+    const { error } = await db
+      .from("admins")
+      .update({ name, updated_at: new Date().toISOString() })
+      .eq("id", row.id);
+    if (error) {
+      console.error("Admin name change failed:", error.message);
+      return NextResponse.json({ error: "Could not save your name. Please try again." }, { status: 500 });
+    }
+    const session: AdminSession = { ...admin, name };
+    const res = NextResponse.json({ admin: session });
+    setAdminCookie(res, session);
+    return res;
+  } catch (err) {
+    console.error("/api/admin/session name change error:", err);
+    return NextResponse.json({ error: "Could not save your name. Please try again." }, { status: 500 });
   }
 }
 

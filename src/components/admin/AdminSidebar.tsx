@@ -12,6 +12,7 @@ import {
   Info,
   ShieldCheck,
   LogOut,
+  UserRound,
   ExternalLink,
   CreditCard,
   Receipt,
@@ -93,6 +94,10 @@ export function AdminSidebar({
         { href: "/admin/basic-info", label: "Basic information", icon: Info },
         { href: "/admin/admins", label: "Admin users", icon: ShieldCheck },
       ],
+    },
+    {
+      label: "Account",
+      items: [{ href: "/admin/profile", label: "Profile", icon: UserRound }],
     },
   ];
 

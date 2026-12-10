@@ -20,6 +20,11 @@ export const isR2Configured =
  * bucket URL; /api/files checks who is asking and hands out a short-lived signed link.
  */
 export const FILE_ROUTE = "/api/files/";
+/** The app link for a stored object: /api/files/<key>, each segment URL-encoded. */
+export function fileLink(key: string) {
+  return FILE_ROUTE + key.split("/").map(encodeURIComponent).join("/");
+}
+
 export const MANAGED_KEY = /^(customers|admin_uploads|global_forms|basic_info|documents)\/[^?#]+$/;
 
 /** The object key from a stored file link: /api/files/<key>, or an older full R2 URL. */
@@ -55,6 +60,9 @@ export function getR2Client(): S3Client {
         accessKeyId: accessKeyId!,
         secretAccessKey: secretAccessKey!,
       },
+      // Otherwise presigned PUT links carry a CRC32 checksum of an empty body, which R2 rejects for the real file.
+      requestChecksumCalculation: "WHEN_REQUIRED",
+      responseChecksumValidation: "WHEN_REQUIRED",
     });
   }
   return r2ClientInstance;
@@ -62,14 +70,17 @@ export function getR2Client(): S3Client {
 
 /** A signed GET link for one object, valid for `expiresIn` seconds. */
 export async function getSignedDownloadUrl(key: string, expiresIn = 300): Promise<string> {
-  // Keys look like <folder>/<owner>/<uuid>_<original name>; show the original name when saved.
-  const fileName = (key.split("/").pop() || "file").replace(/^[0-9a-f-]{36}_/i, "");
+  // Keys look like <folder>/<owner>/<short id>/<original name> (older uploads:
+  // <folder>/<owner>/<uuid>_<name>); the file opens and saves under its original name.
+  const fileName = (key.split("/").pop() || "file").replace(/^[0-9a-f-]{36}_/i, "") || "file";
+  const asciiName = fileName.replace(/[^\x20-\x7e]/g, "_").replace(/["\\]/g, "_");
+  const utf8Name = encodeURIComponent(fileName).replace(/['()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
   return getSignedUrl(
     getR2Client(),
     new GetObjectCommand({
       Bucket: bucketName,
       Key: key,
-      ResponseContentDisposition: `inline; filename="${fileName.replace(/"/g, "")}"`,
+      ResponseContentDisposition: `inline; filename="${asciiName}"; filename*=UTF-8''${utf8Name}`,
     }),
     { expiresIn }
   );
@@ -111,7 +122,7 @@ export async function uploadToR2(
 
   return {
     key,
-    url: `${FILE_ROUTE}${key}`,
+    url: fileLink(key),
   };
 }
 
