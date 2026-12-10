@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { useRouter } from "next/navigation";
 import { PolarisLogo } from "@/components/common/PolarisLogo";
 import { useFirebase } from "@/firebase";

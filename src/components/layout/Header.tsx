@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import Image from "next/image";
 import { Menu, LayoutDashboard, LogOut, Phone } from "lucide-react";
 import { PolarisLogo } from "@/components/common/PolarisLogo";

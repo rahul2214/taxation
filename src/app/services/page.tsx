@@ -3,7 +3,7 @@ import { buildMetadata, breadcrumbSchema, absoluteUrl } from "@/lib/seo";
 import { SERVICES, SERVICE_GROUPS } from "@/data/services";
 import { JsonLd } from "@/components/seo/JsonLd";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { PageFaq } from "@/components/public/PageFaq";
 import { PAGE_FAQS } from "@/data/faqs";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { Check, ShieldCheck, CreditCard, RotateCcw } from "lucide-react";
 import { buildMetadata, breadcrumbSchema, SITE } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -9,8 +9,9 @@ import { ClosingCta } from "@/components/public/ClosingCta";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
 import type { PlanRecord } from "@/lib/supabase/services";
 
-// Plans are edited by admins; refresh the page at most every 5 minutes.
-export const revalidate = 300;
+// Plans are edited by admins. Saving or deleting a plan refreshes this page right away
+// (see /api/admin/data); the daily refresh is only a fallback.
+export const revalidate = 86400;
 
 export const metadata: Metadata = buildMetadata({
   title: "Pricing: Tax Preparation Plans & Fees",

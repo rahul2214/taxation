@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { PageFaq } from "@/components/public/PageFaq";
 import { PAGE_FAQS } from "@/data/faqs";

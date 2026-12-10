@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { PublicLayout } from "@/components/layout/PublicLayout";
@@ -10,6 +10,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SERVICES, getServiceBySlug } from "@/data/services";
 import { BLOG_POSTS } from "@/data/blogs";
 import { buildMetadata, breadcrumbSchema, faqSchema, serviceSchema, SITE } from "@/lib/seo";
+
+// Every valid slug is built ahead of time; any other URL gets the static 404 page
+// instead of waking a serverless function (bots probe made-up URLs constantly).
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));

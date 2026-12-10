@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { buildMetadata, breadcrumbSchema, absoluteUrl, SITE } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";

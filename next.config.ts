@@ -7,26 +7,14 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
-      },
-    ],
+    // Every image on the site is a local file in /public, so remote sources are switched off;
+    // that also stops anyone using /_next/image to resize arbitrary outside URLs on our quota.
+    // Optimized copies are kept on Vercel's CDN for 31 days instead of the 4-hour default,
+    // and a shorter size list means fewer variants of each image to generate and cache.
+    minimumCacheTTL: 2678400,
+    formats: ['image/webp'],
+    deviceSizes: [640, 828, 1080, 1200, 1920],
+    imageSizes: [32, 64, 128, 256, 384],
   },
   async redirects() {
     // MNC tax filing was removed from the service catalogue; send old links and search results to the services page.
@@ -44,12 +32,13 @@ const nextConfig: NextConfig = {
       { source: '/dashboard/:path*', headers: noIndex },
       { source: '/auth/:path*', headers: noIndex },
       {
-        // Cache images and fonts
-        source: '/:path*.(svg|jpg|jpeg|png|webp|ico|woff|woff2)',
+        // Images, icons and fonts in /public: browsers keep them for 30 days, so repeat
+        // visits don't hit the CDN again. (Rename a file if you need to replace it sooner.)
+        source: '/:path*.(svg|jpg|jpeg|png|webp|avif|ico|woff|woff2)',
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=86400, stale-while-revalidate=604800',
+            value: 'public, max-age=2592000, stale-while-revalidate=86400',
           },
         ],
       },

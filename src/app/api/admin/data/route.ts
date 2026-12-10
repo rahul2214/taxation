@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from "@/lib/supabase/server";
 import { getAdminSession } from "@/lib/server/admin-auth";
 import { adminOps, opErrorMessage } from "@/lib/server/admin-ops";
@@ -26,6 +27,8 @@ export async function POST(req: NextRequest) {
 
   try {
     const data = await handler(getSupabaseAdmin(), body?.args || {}, admin);
+    // The public pricing page is cached; rebuild it as soon as a plan changes.
+    if (op === "savePlan" || op === "deletePlan") revalidatePath("/pricing");
     return NextResponse.json({ data: data ?? null });
   } catch (err) {
     console.error(`/api/admin/data ${op} error:`, err);

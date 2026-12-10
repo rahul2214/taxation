@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { ArrowUpRight } from "lucide-react";
 import { PolarisLogo } from "@/components/common/PolarisLogo";
 

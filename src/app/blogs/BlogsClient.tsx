@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, useRef, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { BLOG_POSTS, TRENDING_SEARCH_TERMS, BlogPost } from "@/data/blogs";
 import { Search, X, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { ClosingCta } from "@/components/public/ClosingCta";

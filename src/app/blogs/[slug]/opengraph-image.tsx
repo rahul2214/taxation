@@ -6,6 +6,10 @@ export const alt = "Polaris Tax Services article";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
+// Every valid slug is built ahead of time; any other URL gets the static 404 page
+// instead of waking a serverless function (bots probe made-up URLs constantly).
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
 }

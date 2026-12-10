@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { Metadata } from "next";
 import type { ReactNode } from "react";
 import { PublicLayout } from "@/components/layout/PublicLayout";
@@ -39,6 +39,10 @@ function renderInline(text: string) {
 function plainText(text: string) {
   return text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
 }
+
+// Every valid slug is built ahead of time; any other URL gets the static 404 page
+// instead of waking a serverless function (bots probe made-up URLs constantly).
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({

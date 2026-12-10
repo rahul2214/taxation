@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { createAppointment } from "@/lib/supabase/services";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import Link from "next/link";
+import Link from "@/components/common/Link";
 import { getCachedAuth } from "@/lib/cache/auth-cache";
 
 import { useMasterOptions, optionValue, currentValue, resolveOption } from "@/hooks/use-master-options";
